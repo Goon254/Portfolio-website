@@ -37,7 +37,7 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
             </div>
             <div className="stack" style={{ justifyItems: "stretch" }}>
               <dl className="facts">{project.facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
-              {project.link && <a href={project.link[0]} rel="noopener">{project.link[1]}</a>}
+              {project.links?.map(([href, label]) => <a key={href} href={href} rel="noopener">{label}</a>)}
               <Link href={project.related[0]}>Related service: {project.related[1]}</Link>
             </div>
           </div>

@@ -13,6 +13,7 @@ const groups: [string, [string, string][]][] = [
     ["/for/safari-companies", "Safari companies"],
     ["/for/restaurants", "Restaurants"],
     ["/work", "Our work"],
+    ["/work/diaspora-link", "Diaspora Link"],
     ["/blog", "Advice"],
   ]],
   ["Customers", [

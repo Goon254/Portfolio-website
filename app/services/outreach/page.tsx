@@ -13,7 +13,7 @@ export default function Outreach() {
   return (
     <>
       <section className="hero">
-        <div className="wrap split wide-left">
+        <div className="wrap hero-split">
           <div className="hero-grid">
             <h1>Write to the businesses that should know you</h1>
             <p className="lede">Hotels, schools, offices, travel agents. We find the ones that fit and send short, honest emails under your name.</p>
@@ -24,9 +24,9 @@ export default function Outreach() {
               <p className="small quiet">Example email</p>
               <p><strong>Lunch for your training days</strong></p>
             </header>
-            <p>Hi Grace,</p>
-            <p>Your website says you host training days each month. We cook Kenyan lunches for groups of 10 to 60 and deliver in your area.</p>
-            <p>Would a sample menu with prices be useful?</p>
+            <p className="arrive" style={{ "--at": ".5s" } as React.CSSProperties}>Hi Grace,</p>
+            <p className="arrive" style={{ "--at": "1.1s" } as React.CSSProperties}>Your website says you host training days each month. We cook Kenyan lunches for groups of 10 to 60 and deliver in your area.</p>
+            <p><span className="draw" style={{ "--at": "2s" } as React.CSSProperties}>Would a sample menu with prices be useful?</span></p>
             <p className="small quiet">Your name, business and postal address. Not interested? Unsubscribe here.</p>
           </figure>
         </div>

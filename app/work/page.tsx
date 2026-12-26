@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
+import { DiasporaFeature } from "@/components/diaspora";
 import { InspectBand } from "@/components/ui";
 import { projects } from "@/lib/work";
 
@@ -11,27 +11,18 @@ export const metadata: Metadata = {
 };
 
 export default function Work() {
-  const [first, ...rest] = projects;
+  const rest = projects.filter((p) => p.slug !== "diaspora-link");
   return (
     <>
       <section className="section">
         <div className="wrap">
           <div className="head"><h1>Things we’ve built and run</h1><p className="lede">Most of these are our founder’s own products. We learned by being the customer too.</p></div>
-          <div className="split">
-            <div className="stack">
-              <h2><Link href={`/work/${first.slug}`}>{first.name}</Link></h2>
-              <p className="lede">{first.summary}</p>
-              <p>{first.need}</p>
-            </div>
-            <div className="shots" tabIndex={0} role="region" aria-label="Diaspora Link screens">
-              {first.shots!.slice(0, 3).map(([file, alt]) => <Image key={file} src={`/work/diaspora-${file}.jpg`} alt={alt} width={640} height={1360} sizes="15rem" />)}
-            </div>
-          </div>
         </div>
       </section>
+      <DiasporaFeature />
       <section className="section">
         <div className="wrap">
-          <ul className="lines">
+          <ul className="lines offers">
             {rest.map((p) => (
               <li key={p.slug}><h2 style={{ fontSize: "1.35rem" }}><Link href={`/work/${p.slug}`}>{p.name}</Link></h2><p>{p.summary}</p><p>{p.kind}</p></li>
             ))}

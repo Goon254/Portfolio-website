@@ -16,6 +16,7 @@
     "check:launch": "node scripts/launch-check.ts"
   },
   "dependencies": {
+    "@fontsource-variable/newsreader": "^6.0.0",
     "@fontsource-variable/schibsted-grotesk": "^6.0.0",
     "next": "^16.5.3",
     "parse5-sax-parser": "^8.0.1",

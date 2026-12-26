@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { AddressForm } from "@/components/ui";
+import { OrderScene } from "@/components/scenes";
 
 export const metadata: Metadata = {
   title: "Websites and ordering for African restaurants",
@@ -12,10 +13,13 @@ export default function Restaurants() {
   return (
     <>
       <section className="hero">
-        <div className="wrap hero-grid">
+        <div className="wrap hero-split">
+          <div className="hero-grid">
           <h1>Hungry people decide fast. Show them the menu.</h1>
           <p className="lede">Prices, photos, hours and a way to order, without a PDF to pinch and zoom.</p>
           <AddressForm />
+          </div>
+          <OrderScene />
         </div>
       </section>
       <section className="section mist">

@@ -7,7 +7,7 @@ export type Project = {
   built: string[];
   lesson: string;
   facts: [string, string][];
-  link?: [string, string];
+  links?: [string, string][];
   shots?: [string, string][];
   related: [string, string];
 };
@@ -24,11 +24,16 @@ export const projects: Project[] = [
       "A community feed, private messages and group calls",
       "Housing, jobs and shared rides",
       "A marketplace with card payments and a dashboard for sellers",
-      "Savings circles, with contributions and records in one place",
+      "Savings groups, with contributions and records in one place",
+      "The whole app in English, Swahili, Spanish, French and Lingala",
     ],
     lesson: "People trust an app that feels like their community. The app is organized around national communities first, and everything else follows from that.",
-    facts: [["Type", "iPhone and Android app"], ["Role", "Founder, design and engineering"], ["Status", "Live on both app stores"]],
-    link: ["https://diaspora-link.com", "Visit diaspora-link.com"],
+    facts: [["Type", "iPhone and Android app"], ["Role", "Founder, design and engineering"], ["Languages", "Five"], ["Status", "Live on both app stores"]],
+    links: [
+      ["https://apps.apple.com/us/app/diaspora-link/id6753998480", "Get it on the App Store"],
+      ["https://play.google.com/store/apps/details?id=com.diasporalink", "Get it on Google Play"],
+      ["https://www.diaspora-link.com", "Visit diaspora-link.com"],
+    ],
     shots: [
       ["community", "Community feed for Kenyans in the United States"],
       ["housing", "Apartment listing with price and photos"],
@@ -52,7 +57,7 @@ export const projects: Project[] = [
     ],
     lesson: "The first weekend sold more than the kitchen limit should have allowed. We fixed it quickly, and we now plan limits before launch on every ordering system.",
     facts: [["Type", "Online ordering website"], ["Role", "Owner, design and engineering"], ["Status", "Built and used for real orders"]],
-    link: ["https://east-african-bites.vercel.app", "Visit East African Bites"],
+    links: [["https://east-african-bites.vercel.app", "Visit East African Bites"]],
     related: ["/for/restaurants", "For restaurants"],
   },
   {
@@ -85,7 +90,7 @@ export const projects: Project[] = [
     ],
     lesson: "A paid service has to keep its promises when it’s busy. Usage limits, access checks and activity records took as much work as the warnings.",
     facts: [["Type", "Subscription data service"], ["Role", "Design and engineering"], ["Status", "Live, with free and paid plans"]],
-    link: ["https://tripware.info", "Visit tripware.info"],
+    links: [["https://tripware.info", "Visit tripware.info"]],
     related: ["/services/booking", "Custom systems"],
   },
   {
@@ -102,7 +107,7 @@ export const projects: Project[] = [
     ],
     lesson: "Ask a few good questions at the start and the rest can feel personal. We use the same approach when we set up a new customer.",
     facts: [["Type", "Web app with accounts"], ["Role", "Design and engineering"], ["Status", "Live and free to use"]],
-    link: ["https://thletiq.com", "Visit thletiq.com"],
+    links: [["https://thletiq.com", "Visit thletiq.com"]],
     related: ["/services/websites", "Websites"],
   },
 ];

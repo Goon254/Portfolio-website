@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Faq, OfferLine } from "@/components/ui";
 import { items } from "@/lib/catalog";
+import { BuildScene } from "@/components/scenes";
 
 export const metadata: Metadata = {
   title: "Websites for small businesses",
@@ -13,9 +14,12 @@ export default function Websites() {
   return (
     <>
       <section className="hero">
-        <div className="wrap hero-grid">
+        <div className="wrap hero-split">
+          <div className="hero-grid">
           <h1>A website that answers the customer before they call</h1>
           <p className="lede">What you sell, what it costs, where you are and how to buy. On a phone, on a slow connection, in seconds.</p>
+          </div>
+          <BuildScene />
         </div>
       </section>
       <section className="section">

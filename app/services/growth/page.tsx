@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { GrowthPlans, InspectBand } from "@/components/ui";
+import { QuestionsScene } from "@/components/scenes";
 
 export const metadata: Metadata = {
   title: "Monthly search growth plans",
@@ -11,10 +12,13 @@ export default function Growth() {
   return (
     <>
       <section className="hero">
-        <div className="wrap hero-grid">
+        <div className="wrap hero-split">
+          <div className="hero-grid">
           <h1>Show up when customers search</h1>
           <p className="lede">People ask Google before they ask you. Each month we answer more of their questions on your website and fix what holds your pages back.</p>
           <div className="actions"><a className="button" href="#plans">See the plans</a></div>
+          </div>
+          <QuestionsScene />
         </div>
       </section>
       <section className="section mist">

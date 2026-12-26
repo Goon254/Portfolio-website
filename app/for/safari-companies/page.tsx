@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { AddressForm } from "@/components/ui";
+import { EnquiryScene } from "@/components/scenes";
 
 export const metadata: Metadata = {
   title: "Websites and search for safari companies",
@@ -12,10 +13,13 @@ export default function Safari() {
   return (
     <>
       <section className="hero">
-        <div className="wrap hero-grid">
+        <div className="wrap hero-split">
+          <div className="hero-grid">
           <h1>Get the enquiry before the big booking sites do</h1>
           <p className="lede">Travelers compare trips for weeks. Your website has to answer their questions while you’re out on a drive.</p>
           <AddressForm />
+          </div>
+          <EnquiryScene />
         </div>
       </section>
       <section className="section mist">

@@ -17,7 +17,7 @@ export function AddressForm({ id = "address", note = true }: { id?: string; note
 
 export function InspectBand({ title = "See what your website is missing" }: { title?: string }) {
   return (
-    <section className="section mist">
+    <section className="section band">
       <div className="wrap split">
         <div className="stack">
           <h2>{title}</h2>

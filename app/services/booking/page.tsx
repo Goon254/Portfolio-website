@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { BuyButton } from "@/components/ui";
 import { items, price } from "@/lib/catalog";
+import { BookingScene } from "@/components/scenes";
 
 export const metadata: Metadata = {
   title: "Booking and ordering systems",
@@ -13,10 +14,13 @@ export default function Booking() {
   return (
     <>
       <section className="hero">
-        <div className="wrap hero-grid">
+        <div className="wrap hero-split">
+          <div className="hero-grid">
           <h1>Take the booking while you’re busy with another customer</h1>
           <p className="lede">Customers pick a date, a table or a dish, and pay. You see it all on one screen.</p>
           <div className="actions"><BuyButton id="booking" /><span className="amount">{price(items.booking)}</span></div>
+          </div>
+          <BookingScene />
         </div>
       </section>
       <section className="section mist">
