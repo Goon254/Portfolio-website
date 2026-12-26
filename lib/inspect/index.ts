@@ -8,6 +8,9 @@ export type { Finding, Report } from "./types.ts";
 
 type Options = { maxPages?: number; allowLocal?: boolean; label?: string; budget?: number };
 
+/** Checks that don’t depend on seeing the finished page. */
+const READABLE = new Set(["robots", "noindex", "sitemap", "response", "weight", "viewport", "https", "lang"]);
+
 const USEFUL = /contact|about|service|menu|book|tour|safari|price|pricing|product|shop|work|project/i;
 const SKIP = /\.(?:jpe?g|png|gif|webp|svg|pdf|zip|mp4|mp3|docx?|xlsx?|css|js|xml|json|ico)$/i;
 
@@ -75,23 +78,22 @@ export async function inspect(input: string, options: Options = {}): Promise<Rep
     });
   }
 
+  // Such a page reaches us almost empty. Saying "no phone number" would be a guess, so we don’t.
+  const limited = pages[0].words < 60 && pages[0].scripts > 2;
   const findings = rank(runRules({
     pages,
     googleAllowed: robots.allows(new URL(first.url).pathname, "Googlebot"),
     hasSitemap,
     broken,
     overNetwork: !allowLocal,
-  }));
-  const home = pages[0];
+  }).map((f) => (limited && !READABLE.has(f.id) ? { ...f, status: "not-checked" as const } : f)));
   return {
     address: label ?? first.url,
     checkedAt: new Date().toISOString(),
     pages: pages.map((p) => p.path),
     ...scores(findings),
     findings,
-    note: home.words < 60 && home.scripts > 2
-      ? "This site builds its pages with scripts, so our checker saw little of the text. Treat the content results with caution."
-      : undefined,
+    ...(limited ? { limited } : {}),
   };
 }
 

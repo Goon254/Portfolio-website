@@ -65,6 +65,7 @@ before(async () => {
     if (req.url === "/loop") { res.writeHead(302, { location: "/loop" }); return res.end(); }
     if (req.url === "/blocked") return html("no", 403);
     if (req.url === "/big") { res.writeHead(200, { "content-type": "text/html" }); return res.end("x".repeat(3_000_000)); }
+    if (req.url === "/app") return html('<div id="root"></div><script src="a.js"></script><script src="b.js"></script><script src="c.js"></script>');
     if (req.url === "/robots.txt") { res.writeHead(200, { "content-type": "text/plain" }); return res.end("User-agent: *\nDisallow: /secret"); }
     if (req.url === "/") return html('<title>Home</title><a href="/about">About</a><a href="/secret">S</a><a href="/gone">Contact</a>');
     if (req.url === "/about") return html("<title>About</title><h1>About</h1>");
@@ -82,6 +83,12 @@ test("a whole site is inspected, and robots rules are respected", async () => {
   assert.equal(report.findings.find((f) => f.id === "sitemap")?.status, "fail");
   assert.ok(report.score >= 0 && report.score <= 100);
   assert.equal(report.score, report.areaScores.reduce((n, a) => n + a.score, 0));
+});
+
+test("a site built in the browser is not scored on what we can’t see", async () => {
+  const report = await inspect(`${base}/app`, { allowLocal: true });
+  assert.equal(report.limited, true);
+  for (const id of ["phone", "titles", "h1", "form", "action"]) assert.equal(report.findings.find((f) => f.id === id)?.status, "not-checked", id);
 });
 
 test("loops, blocks and oversized pages give clear errors", async () => {

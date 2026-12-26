@@ -32,8 +32,8 @@ export type Report = {
   score: number;
   areaScores: { id: AreaId; score: number; outOf: number }[];
   findings: Finding[];
-  /** Set when something limited what could be read. */
-  note?: string;
+  /** True when the page is built in the browser, so its content couldn’t be read or scored. */
+  limited?: boolean;
 };
 
 export const problems = (report: Report) => report.findings.filter((f) => f.status === "fail" || f.status === "partly");

@@ -44,9 +44,9 @@ article{break-inside:avoid;margin:1.75rem 0}mark{background:#ffe27a}article p{ma
 @media print{body{margin:0;max-width:none}}
 </style>
 <p>${esc(site.name)}</p><h1>Website report for ${esc(new URL(report.address).hostname)}</h1>
-<p>${report.score} out of 100. ${report.pages.length} pages checked on ${esc(report.checkedAt.slice(0, 10))}.</p>${report.note ? `<p>${esc(report.note)}</p>` : ""}
+<p>${report.limited ? "Not scored: this site builds its pages in the browser. Check it by hand." : `${report.score} out of 100.`} ${report.pages.length} pages checked on ${esc(report.checkedAt.slice(0, 10))}.</p>
 <table><tr><th>Area</th><th>Score</th></tr>${report.areaScores.map((a) => `<tr><td>${esc(areas[a.id].name)}</td><td>${a.score} of ${a.outOf}</td></tr>`).join("")}</table>
-${others.length ? `<h2>Competitors</h2><table><tr><th>Website</th><th>Score</th><th>Pages checked</th></tr>${[report, ...others].map((r) => `<tr><td>${esc(new URL(r.address).hostname)}</td><td>${r.score}</td><td>${r.pages.length}</td></tr>`).join("")}</table>` : ""}
+${others.length ? `<h2>Competitors</h2><table><tr><th>Website</th><th>Score</th><th>Pages checked</th></tr>${[report, ...others].map((r) => `<tr><td>${esc(new URL(r.address).hostname)}</td><td>${r.limited ? "Not scored" : r.score}</td><td>${r.pages.length}</td></tr>`).join("")}</table>` : ""}
 <h2>What to fix, in order</h2>
 ${list.map((f, i) => `<article><h3>${i + 1}. ${esc(f.title)}</h3><p><mark>${esc(f.evidence)}</mark></p><p>${esc(f.why)}</p><p><b>Fix:</b> ${esc(f.fix)}</p><p>Page: ${esc(f.page)}. Effect: ${level[f.effect]}. Work: ${level[f.effort]}.</p></article>`).join("")}
 <h2>What already works</h2><ul>${report.findings.filter((f) => f.status === "pass").map((f) => `<li>${esc(f.title)}</li>`).join("")}</ul>
@@ -55,4 +55,5 @@ ${list.map((f, i) => `<article><h3>${i + 1}. ${esc(f.title)}</h3><p><mark>${esc(
 await mkdir("reports", { recursive: true });
 const file = `reports/${new URL(report.address).hostname}.html`;
 await writeFile(file, html);
+if (report.limited) console.warn("This site is built in the browser. The automatic report is incomplete, so inspect it by hand.");
 console.log(`Saved ${file}. Score ${report.score}, ${list.length} problems, ${report.pages.length} pages.`);

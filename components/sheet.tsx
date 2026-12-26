@@ -24,13 +24,14 @@ export function Sheet({ report, limit, detail = true, title, children }: {
     <article className={`sheet${detail ? " full" : ""}`}>
       <header className="sheet-top">
         <strong>{title ?? report.address}</strong>
-        <p className="sheet-score"><b>{report.score}</b> out of 100</p>
+        {report.limited
+          ? <p>Not scored. This site builds its pages in the browser, and our automatic check can’t read them. Google often can.</p>
+          : <p className="sheet-score"><b>{report.score}</b> out of 100</p>}
         <p className="small quiet">
           {report.pages.length} {report.pages.length === 1 ? "page" : "pages"} checked on {new Intl.DateTimeFormat("en-US", { dateStyle: "long", timeZone: "America/New_York" }).format(new Date(report.checkedAt))}
         </p>
-        {report.note && <p className="small">{report.note}</p>}
       </header>
-      {detail && (
+      {detail && !report.limited && (
         <ul className="areas" aria-label="Score by area">
           {report.areaScores.map((a) => <li key={a.id}><span>{areas[a.id].name}</span><span>{a.score} of {a.outOf}</span></li>)}
         </ul>
@@ -38,7 +39,7 @@ export function Sheet({ report, limit, detail = true, title, children }: {
       {detail && <h2 className="sr-only">Problems found</h2>}
       {shown.length
         ? <ol className="findings">{shown.map((f) => <Entry key={f.id} finding={f} detail={detail} />)}</ol>
-        : <p className="sheet-foot">We found no problems in the checks we ran.</p>}
+        : <p className="sheet-foot">We found no problems in the checks we could run.</p>}
       {children && <div className="sheet-foot">{children}</div>}
     </article>
   );

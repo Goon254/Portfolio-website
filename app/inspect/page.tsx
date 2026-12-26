@@ -58,7 +58,7 @@ export default async function InspectPage({ searchParams }: PageProps<"/inspect"
           </div>
           <div className="stack">
             <h2>What we can’t see</h2>
-            <p>We read public pages only. We don’t see your visitor numbers, private pages or how your site looks to every person. No score can promise a place on Google.</p>
+            <p>We read public pages only, and we can’t score sites that build their pages in the browser. We don’t see your visitor numbers, private pages or how your site looks to every person. No score can promise a place on Google.</p>
           </div>
         </div>
       </section>

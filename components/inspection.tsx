@@ -45,16 +45,20 @@ export function Inspection({ url, buy }: { url: string; buy: React.ReactNode }) 
   return (
     <div className="split wide-left">
       <Sheet report={report} limit={3}>
-        {count > 3 ? `We found ${count - 3} more ${count - 3 === 1 ? "problem" : "problems"} on these pages.` : "These are all the problems we found on these pages."}
+        {report.limited ? "These checks cover the basics only, not your content." : count > 3 ? `We found ${count - 3} more ${count - 3 === 1 ? "problem" : "problems"} on these pages.` : "These are all the problems we found on these pages."}
       </Sheet>
       <div className="stack" style={{ gap: "2.5rem" }}>
-        <section className="stack">
+        {report.limited ? <section className="stack">
+          <h2>Let a person look</h2>
+          <p>Our full report uses the same reader, so we won’t sell it to you for this site. Send us the address and we’ll tell you what we can check by hand.</p>
+          <Link className="button" href="/contact">Ask for a check by hand</Link>
+        </section> : <><section className="stack">
           <h2>Get the full list</h2>
           <p>The full report checks up to 50 pages, compares three competitors and ranks every fix. We review it before you receive it.</p>
           {buy}
           <p className="small quiet">Start a growth plan within 14 days and we take the report price off your first month.</p>
         </section>
-        <Compare own={report} />
+        <Compare own={report} /></>}
         <section className="stack">
           <h2>Want us to fix it?</h2>
           <p><Link href="/services/growth">Search growth plans</Link> improve the site you have. <Link href="/services/websites">New websites</Link> start fresh.</p>
@@ -88,7 +92,7 @@ function Compare({ own }: { own: Report }) {
           <caption>Your score covers {own.pages.length} pages. Theirs covers their homepage only.</caption>
           <thead><tr><th scope="col">Website</th><th scope="col">Score</th></tr></thead>
           <tbody>
-            {[own, other].map((r) => <tr key={r.address}><th scope="row">{new URL(r.address).hostname}</th><td>{r.score}</td></tr>)}
+            {[own, other].map((r) => <tr key={r.address}><th scope="row">{new URL(r.address).hostname}</th><td>{r.limited ? "Not scored" : r.score}</td></tr>)}
           </tbody>
         </table>
       ) : (

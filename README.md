@@ -105,7 +105,7 @@ npm run build
 ## Limits to know about
 
 - Free inspections are limited to three a day per visitor. Without the optional Upstash keys, each server counts separately.
-- Websites that block automated checks or build their pages with scripts can't be fully inspected.
+- Websites that block automated checks or build their pages in the browser can't be scored. The site says so and asks the visitor to contact you.
 - There are no customer accounts or database yet. Stripe holds customers and payments, and your inbox holds messages.
 
 The earlier portfolio is saved in the `portfolio-final` branch.
