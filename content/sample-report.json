@@ -1,0 +1,311 @@
+{
+  "address": "https://previous-portfolio.example/",
+  "checkedAt": "2026-12-26T06:37:18.578Z",
+  "pages": [
+    "/",
+    "/projects.html",
+    "/about.html",
+    "/contact.html",
+    "/projects/diaspora-link.html",
+    "/projects/daytrader.html",
+    "/projects/thletiq.html",
+    "/projects/east-african-bites.html",
+    "/projects/smart-rc-vehicle.html",
+    "/projects/ministry-website.html",
+    "/projects/ai-fruit-classifier.html"
+  ],
+  "areaScores": [
+    {
+      "id": "google",
+      "score": 23,
+      "outOf": 25
+    },
+    {
+      "id": "speed",
+      "score": 18,
+      "outOf": 20
+    },
+    {
+      "id": "content",
+      "score": 20,
+      "outOf": 20
+    },
+    {
+      "id": "customers",
+      "score": 14,
+      "outOf": 20
+    },
+    {
+      "id": "trust",
+      "score": 8,
+      "outOf": 15
+    }
+  ],
+  "score": 83,
+  "findings": [
+    {
+      "area": "trust",
+      "id": "schema",
+      "status": "fail",
+      "effect": 2,
+      "effort": 2,
+      "title": "Google isn’t given your business details",
+      "evidence": "No business information in structured data",
+      "why": "It helps Google connect your site with your name, address and hours.",
+      "fix": "Add business details in the format Google reads, called structured data.",
+      "page": "/"
+    },
+    {
+      "area": "customers",
+      "id": "phone",
+      "status": "partly",
+      "effect": 3,
+      "effort": 1,
+      "title": "Calling or messaging isn’t offered on the homepage",
+      "evidence": "The first one is on /contact.html",
+      "why": "Many customers would rather call or message than fill in a form.",
+      "fix": "Put a tap-to-call or WhatsApp link at the top of every page.",
+      "page": "/"
+    },
+    {
+      "area": "google",
+      "id": "sitemap",
+      "status": "fail",
+      "effect": 1,
+      "effort": 1,
+      "title": "There is no list of pages for Google",
+      "evidence": "No sitemap at /sitemap.xml or in robots.txt",
+      "why": "A sitemap helps Google find new and deeper pages.",
+      "fix": "Publish a sitemap and submit it in Google Search Console.",
+      "page": "/sitemap.xml"
+    },
+    {
+      "area": "speed",
+      "id": "image-size",
+      "status": "fail",
+      "effect": 1,
+      "effort": 1,
+      "title": "Images make the page jump while loading",
+      "evidence": "7 of 7 images have no width or height",
+      "why": "Text moves as images arrive, and people tap the wrong thing.",
+      "fix": "Set a width and height on every image.",
+      "page": "/"
+    },
+    {
+      "area": "trust",
+      "id": "address",
+      "status": "partly",
+      "effect": 2,
+      "effort": 1,
+      "title": "We couldn’t find where you are based",
+      "evidence": "No marked address or map link",
+      "why": "People check that a business is real and near enough.",
+      "fix": "Add your address or service area to the footer, with a map link.",
+      "page": "/"
+    },
+    {
+      "area": "customers",
+      "id": "form",
+      "status": "partly",
+      "effect": 2,
+      "effort": 2,
+      "title": "Email is the only written way to reach you",
+      "evidence": "Email link on /",
+      "why": "A short form catches customers outside business hours.",
+      "fix": "Add a form that asks only what you need to reply.",
+      "page": "/"
+    },
+    {
+      "area": "google",
+      "id": "robots",
+      "status": "pass",
+      "effect": 3,
+      "effort": 1,
+      "title": "Google is allowed to visit the site",
+      "evidence": "robots.txt doesn’t block the homepage",
+      "why": "A blocked homepage can’t be read, so it rarely appears properly in search.",
+      "fix": "Remove the rule that blocks Google in robots.txt.",
+      "page": "/robots.txt"
+    },
+    {
+      "area": "google",
+      "id": "noindex",
+      "status": "pass",
+      "effect": 3,
+      "effort": 1,
+      "title": "Pages may appear in search",
+      "evidence": "No “noindex” marks on 11 pages",
+      "why": "Google leaves out any page that carries this mark.",
+      "fix": "Remove “noindex” from every page customers should find.",
+      "page": "/"
+    },
+    {
+      "area": "google",
+      "id": "titles",
+      "status": "pass",
+      "effect": 3,
+      "effort": 1,
+      "title": "Every page has its own search title",
+      "evidence": "“Collins Kibet — Software Engineer”",
+      "why": "The title is usually the blue line people tap in Google.",
+      "fix": "Give each page a title that names the service and the place.",
+      "page": "/"
+    },
+    {
+      "area": "google",
+      "id": "descriptions",
+      "status": "pass",
+      "effect": 2,
+      "effort": 1,
+      "title": "Every page has a search description",
+      "evidence": "“Collins Kibet is a software engineer in Manchester, NH building full-stack and mobile prod…”",
+      "why": "Google often shows this text under the title. Without it, Google picks its own.",
+      "fix": "Write one or two sentences for each page that say what you offer and where.",
+      "page": "/"
+    },
+    {
+      "area": "google",
+      "id": "broken",
+      "status": "pass",
+      "effect": 2,
+      "effort": 1,
+      "title": "The links we followed work",
+      "evidence": "11 pages opened correctly",
+      "why": "Broken links lose customers and waste Google’s visit.",
+      "fix": "Fix the link, or redirect the old address to the right page.",
+      "page": "/"
+    },
+    {
+      "area": "speed",
+      "id": "viewport",
+      "status": "pass",
+      "effect": 3,
+      "effort": 2,
+      "title": "Pages are set up for phones",
+      "evidence": "The phone layout setting is present",
+      "why": "Without it, a phone shows a tiny version of the desktop page.",
+      "fix": "Add the viewport setting and check each page on a small phone.",
+      "page": "/"
+    },
+    {
+      "area": "speed",
+      "id": "weight",
+      "status": "pass",
+      "effect": 2,
+      "effort": 2,
+      "title": "The homepage code is a sensible size",
+      "evidence": "6 KB before images and scripts",
+      "why": "Heavy pages cost more data and take longer on a weak connection.",
+      "fix": "Remove unused builder code and embedded data.",
+      "page": "/"
+    },
+    {
+      "area": "speed",
+      "id": "scripts",
+      "status": "pass",
+      "effect": 2,
+      "effort": 2,
+      "title": "Scripts don’t hold up the page",
+      "evidence": "0 scripts must load before the page appears",
+      "why": "The visitor waits while each one downloads.",
+      "fix": "Load scripts after the content, and remove any you don’t use.",
+      "page": "/"
+    },
+    {
+      "area": "content",
+      "id": "h1",
+      "status": "pass",
+      "effect": 2,
+      "effort": 1,
+      "title": "Every page has a main heading",
+      "evidence": "“Software engineer who ships real products.”",
+      "why": "The main heading tells people and Google what the page is about.",
+      "fix": "Add one clear heading that says what the page offers.",
+      "page": "/"
+    },
+    {
+      "area": "content",
+      "id": "thin",
+      "status": "pass",
+      "effect": 3,
+      "effort": 3,
+      "title": "Pages have enough to read",
+      "evidence": "The shortest page has 55 words",
+      "why": "A nearly empty page rarely answers the question someone searched for.",
+      "fix": "Answer real customer questions: price, place, timing, and what is included.",
+      "page": "/"
+    },
+    {
+      "area": "content",
+      "id": "alt",
+      "status": "pass",
+      "effect": 1,
+      "effort": 1,
+      "title": "Images have descriptions",
+      "evidence": "0 of 7 images without alt text",
+      "why": "People who can’t see the image, and Google Images, rely on this text.",
+      "fix": "Describe each useful image in a few plain words.",
+      "page": "/"
+    },
+    {
+      "area": "content",
+      "id": "lang",
+      "status": "pass",
+      "effect": 1,
+      "effort": 1,
+      "title": "The page language is set",
+      "evidence": "Language: en",
+      "why": "Browsers and screen readers use it to translate and pronounce the page.",
+      "fix": "Set the language in the page’s html tag.",
+      "page": "/"
+    },
+    {
+      "area": "customers",
+      "id": "action",
+      "status": "pass",
+      "effect": 3,
+      "effort": 1,
+      "title": "The homepage offers a next step",
+      "evidence": "Link: “Contact”",
+      "why": "People leave when the next step isn’t obvious.",
+      "fix": "Add one clear button, such as “Book a table” or “Ask about dates”.",
+      "page": "/"
+    },
+    {
+      "area": "trust",
+      "id": "reviews",
+      "status": "pass",
+      "effect": 2,
+      "effort": 1,
+      "title": "The site mentions reviews",
+      "evidence": "Reviews or a review site were found",
+      "why": "New customers look for proof from people like them.",
+      "fix": "Show a few real reviews, and link to where they were posted.",
+      "page": "/"
+    },
+    {
+      "area": "speed",
+      "id": "response",
+      "status": "not-checked",
+      "effect": 2,
+      "effort": 3,
+      "title": "Server speed",
+      "evidence": "Measured on a local copy, so not scored",
+      "why": "Nothing can appear until the server answers.",
+      "fix": "Use faster hosting or caching, then measure again.",
+      "page": "/"
+    },
+    {
+      "area": "trust",
+      "id": "https",
+      "status": "not-checked",
+      "effect": 3,
+      "effort": 1,
+      "title": "Secure connection",
+      "evidence": "Measured on a local copy, so not scored",
+      "why": "A warning next to your name makes people leave.",
+      "fix": "Turn on a free security certificate with your host, and redirect to https.",
+      "page": "/"
+    }
+  ]
+}
